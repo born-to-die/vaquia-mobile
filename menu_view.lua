@@ -82,7 +82,7 @@ function scene:create(event)
 	background:setFillColor(unpack(BACKGROUND_DEFAULT_COLOR))
 
 	local title = display.newText(
-		"Vaquita 0.1 41",
+		"Vaquita 0.1 42",
 		display.contentCenterX,
 		64,
 		native.systemFont,

@@ -8,7 +8,7 @@ BaseRepository.dbFile = "data23.db"
 BaseRepository.dbConnect = {}
 
 function BaseRepository:init()
-    copyFile("data.txt", nil, BaseRepository.dbFile, system.DocumentsDirectory, true)
+    copyFile("data.txt", nil, BaseRepository.dbFile, system.DocumentsDirectory, false)
     self.path = system.pathForFile(BaseRepository.dbFile, system.DocumentsDirectory)
 end
 
