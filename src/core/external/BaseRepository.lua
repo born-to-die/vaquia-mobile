@@ -78,6 +78,29 @@ function BaseRepository:insertCategory(name)
     self.dbConnect:close()
 end
 
+---@param id integer
+---@param name string
+function BaseRepository:updateCategory(
+    id,
+    name
+)
+    print("@name: " .. name)
+    self.dbConnect = sqlite3.open(self.path)
+
+    local query = [[
+        UPDATE categories
+        SET name = ?
+        WHERE id = ?
+    ]]
+
+    local stmt = self.dbConnect:prepare(query)
+
+    stmt:bind_values(name, id)
+    stmt:step()
+    stmt:finalize()
+
+    self.dbConnect:close()
+end
 
 --- ##### PLANS
 

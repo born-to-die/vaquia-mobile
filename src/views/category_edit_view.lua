@@ -36,7 +36,7 @@ function scene:create( event )
 
 	local categoryNameLabelText = display.newText(
 		{
-			text = "PLAN",
+			text = "NAME",
 			x = display.contentCenterX,
 			y = BLOCK_DEFAULT_HEIGHT * 3,
 			width = display.contentWidth * 0.96,
@@ -66,18 +66,13 @@ function scene:create( event )
 		width = display.contentWidth * 0.47,
         label = "UPDATE",
 		labelColor = { default={ 0.55, 0.55, 1 }, over={ 0, 0, 0, 0.5 } },
-        onPress = function ()
-			print("Update plan id: " .. id)
-			BaseRepository:updatePlan(
+        onRelease = function ()
+			BaseRepository:updateCategory(
 				id,
-				self.planField.text,
-				self.realField.text,
-				self.commentField.text,
-				self.completedCheckbox.isOn
+				self.nameTextField.text
 			)
-			BaseRepository:getPlan(id)
-			composer.removeScene("plans_view")
-			composer.gotoScene("plans_view")
+			composer.removeScene(VIEW_CATEGORIES)
+			composer.gotoScene(VIEW_CATEGORIES)
 		end,
 		fontSize = BUTTON_FONT_SIZE,
 		labelAlign = "center",
@@ -119,14 +114,14 @@ function scene:show( event )
 
 		-- FIELD REAL
 
-		self.realField = native.newTextField(
+		self.nameTextField = native.newTextField(
 			display.contentWidth * 0.5,
 			BLOCK_DEFAULT_HEIGHT * 3.5,
 			display.contentWidth * 0.96,
 			BUTTON_FONT_SIZE * 2
 		)
-		self.realField.text = tostring(name)
-		self.realField.size = BUTTON_FONT_SIZE
+		self.nameTextField.text = tostring(name)
+		self.nameTextField.size = BUTTON_FONT_SIZE
 	end
 end
 
@@ -135,17 +130,9 @@ function scene:hide( event )
 	local phase = event.phase
 	
 	if event.phase == "will" then
-		if self.planField then
-			self.planField:removeSelf()
-			self.planField = nil
-		end
-		if self.realField then
-			self.realField:removeSelf()
-			self.realField = nil
-		end
-		if self.commentField then
-			self.commentField:removeSelf()
-			self.commentField = nil
+		if self.nameTextField then
+			self.nameTextField:removeSelf()
+			self.nameTextField = nil
 		end
 	elseif phase == "did" then
 		-- Called when the scene is now off screen
