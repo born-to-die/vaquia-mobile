@@ -102,6 +102,64 @@ function BaseRepository:updateCategory(
     self.dbConnect:close()
 end
 
+---@param category_id number
+---@return string|nil
+function BaseRepository:getCategoryCreatedAt(category_id)
+    self.dbConnect = sqlite3.open(self.path)
+
+    local createdAt = nil
+
+    for row in self.dbConnect:nrows("SELECT created_at FROM categories WHERE id = " .. category_id .. " LIMIT 1") do
+        createdAt = row.created_at
+    end
+
+    self.dbConnect:close()
+
+    return createdAt
+end
+
+---@param category_id number
+---@return string|nil
+function BaseRepository:getFirstPlanDateForCategory(category_id)
+    self.dbConnect = sqlite3.open(self.path)
+
+    local firstCreatedAt = nil
+
+    for row in self.dbConnect:nrows("SELECT MIN(created_at) AS firstCreatedAt FROM plans WHERE category_id = " .. category_id .. " AND created_at IS NOT NULL") do
+        firstCreatedAt = row.firstCreatedAt
+    end
+
+    self.dbConnect:close()
+
+    return firstCreatedAt
+end
+
+---@param category_id number
+---@return number
+function BaseRepository:getTotalRealForCategoryLastThreeMonths(category_id)
+    self.dbConnect = sqlite3.open(self.path)
+
+    local totalReal = 0
+
+    local query = [[
+        SELECT COALESCE(SUM(p.real), 0) AS totalReal
+        FROM plans AS p
+        INNER JOIN months AS m ON (m.id = p.month_id)
+        WHERE p.category_id = 
+    ]] .. category_id .. [[
+        AND date(printf('%04d-%02d-01', m.year, m.month)) >= date('now', 'start of month', '-2 months')
+        AND date(printf('%04d-%02d-01', m.year, m.month)) < date('now', 'start of month', '+1 month')
+    ]]
+
+    for row in self.dbConnect:nrows(query) do
+        totalReal = row.totalReal
+    end
+
+    self.dbConnect:close()
+
+    return totalReal
+end
+
 --- ##### PLANS
 
 ---@param monthId number

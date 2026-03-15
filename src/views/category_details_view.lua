@@ -6,6 +6,21 @@ local display = require("display")
 local scene = composer.newScene()
 scene.scrollView = nil
 
+local function formatDate(dateTime)
+
+	if dateTime == nil or dateTime == "" then
+		return "N/A"
+	end
+
+	local year, month, day = string.match(dateTime, "^(%d+)%-(%d+)%-(%d+)")
+
+	if year ~= nil and month ~= nil and day ~= nil then
+		return day .. "." .. month .. "." .. year
+	end
+
+	return dateTime
+end
+
 function scene:create( event )
 
 	local sceneGroup = self.view
@@ -66,6 +81,43 @@ function scene:create( event )
 
 	totalText:setFillColor(unpack(TEXT_DEFAULT_COLOR))
 	sceneGroup:insert(totalText)
+
+	local categoryCreatedAtText = display.newText({
+		text = "Created at: " .. formatDate(page.categoryCreatedAt),
+		x = display.contentCenterX,
+		y = BLOCK_DEFAULT_HEIGHT * 3,
+		width = WIDTH_DEFAULT_SIZE,
+		font = native.systemFont,
+		fontSize = FONT_MEDIUM_SIZE,
+		align = "left"
+	})
+	categoryCreatedAtText:setFillColor(unpack(TEXT_DEFAULT_COLOR))
+	sceneGroup:insert(categoryCreatedAtText)
+
+	local firstPlanDateText = display.newText({
+		text = "First plan date: " .. formatDate(page.firstPlanDate),
+		x = display.contentCenterX,
+		y = BLOCK_DEFAULT_HEIGHT * 3.7,
+		width = WIDTH_DEFAULT_SIZE,
+		font = native.systemFont,
+		fontSize = FONT_MEDIUM_SIZE,
+		align = "left"
+	})
+	firstPlanDateText:setFillColor(unpack(TEXT_DEFAULT_COLOR))
+	sceneGroup:insert(firstPlanDateText)
+
+	local lastThreeMonthsTotalText = display.newText({
+		text = "Last 3 months spend: " .. page.lastThreeMonthsTotal,
+		x = display.contentCenterX,
+		y = BLOCK_DEFAULT_HEIGHT * 4.4,
+		width = WIDTH_DEFAULT_SIZE,
+		font = native.systemFont,
+		fontSize = FONT_MEDIUM_SIZE,
+		align = "left"
+	})
+	lastThreeMonthsTotalText:setFillColor(unpack(TEXT_DEFAULT_COLOR))
+	sceneGroup:insert(lastThreeMonthsTotalText)
+
 
 	--- BUTTON BACK
 
